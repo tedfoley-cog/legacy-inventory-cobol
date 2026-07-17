@@ -30,7 +30,13 @@ scheduled through CA-7.
 
 - INVDAILY must complete before the 05:00 ERP nightly batch; the materials
   control desk reworks rejects from the previous night each morning.
-- The weekly extract is pushed by plain FTP to `dc1-ftp01`, where the ERP
-  integration picks it up from `/exports/`.
-- There is no automated test suite. Changes are verified by running the
-  jobs against a copy of the master in the TEST LPAR.
+- The weekly extract is pushed by FTP to the ERP landing server, where the
+  ERP integration picks it up from `/exports/`. The transfer target is set
+  per environment via the `FTPHOST` symbol (INCLUDE member `MATLENV` in the
+  site PROCLIB); credentials come from the RACF-protected NETRC dataset
+  `MATL.SECURE.NETRC` — they are never coded in JCL.
+- A characterization-test baseline runs in CI under GnuCOBOL: see
+  `tests/run_tests.sh`. It locks current INVMAIN/INVEDIT/INVRPT behavior
+  (posting, edits, rejects, reorder report, and the 200-byte ERP extract
+  layout) with golden files. Mainframe changes are still verified by
+  running the jobs against a copy of the master in the TEST LPAR.
