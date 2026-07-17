@@ -1,0 +1,11 @@
+pass_receipt                   P
+pass_issue                     P
+pass_absolute_zero             P
+pass_valid_hazmat              P
+fail_bad_type                  F
+fail_blank_part                F
+fail_zero_issue                F
+fail_nonnumeric_qty            F
+fail_bad_hazmat                F
+fail_bad_month                 F
+fail_bad_day                   F

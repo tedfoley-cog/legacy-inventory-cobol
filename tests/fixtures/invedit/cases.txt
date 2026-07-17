@@ -1,0 +1,13 @@
+* INVEDIT unit test cases: LABEL|TYPE|PART|QTY|UOM|STOREROOM|BINLOC|HAZMAT|DATE
+* QTY prefixed with '#' injects raw (non-numeric) digits.
+pass_receipt|R|BACS310-08-041 |10|EA |S1  |A-14-03 |  |20260115
+pass_issue|I|BACS310-08-041 |5|EA |S1  |A-14-03 |  |20260115
+pass_absolute_zero|A|BACS310-08-041 |0|EA |S1  |A-14-03 |  |20260115
+pass_valid_hazmat|R|TIF6AL4V-SHT02 |20|LB |S3  |H-02-11 |3F|20260115
+fail_bad_type|X|BACS310-08-041 |10|EA |S1  |A-14-03 |  |20260115
+fail_blank_part|R| |10|EA |S1  |A-14-03 |  |20260115
+fail_zero_issue|I|BACS310-08-041 |0|EA |S1  |A-14-03 |  |20260115
+fail_nonnumeric_qty|R|BACS310-08-041 |#ABCDEFGHI|EA |S1  |A-14-03 |  |20260115
+fail_bad_hazmat|R|BACS310-08-041 |10|EA |S1  |A-14-03 |ZZ|20260115
+fail_bad_month|R|BACS310-08-041 |10|EA |S1  |A-14-03 |  |20261315
+fail_bad_day|R|BACS310-08-041 |10|EA |S1  |A-14-03 |  |20260100

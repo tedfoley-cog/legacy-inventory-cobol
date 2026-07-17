@@ -32,5 +32,9 @@ scheduled through CA-7.
   control desk reworks rejects from the previous night each morning.
 - The weekly extract is pushed by plain FTP to `dc1-ftp01`, where the ERP
   integration picks it up from `/exports/`.
-- There is no automated test suite. Changes are verified by running the
-  jobs against a copy of the master in the TEST LPAR.
+- Changes are still verified on the mainframe by running the jobs against a
+  copy of the master in the TEST LPAR. In addition, an automated GnuCOBOL
+  test scaffold now runs in CI: it drives `INVMAIN` and `INVEDIT` with seeded
+  fixtures and compares output against golden files. See
+  [`tests/README.md`](tests/README.md), or run it locally with
+  `./tests/run_tests.sh`.
