@@ -67,7 +67,6 @@
            END-READ.
 
        2000-DUMP-RECORD.
-           MOVE SPACES TO WS-DUMP
            MOVE RJ-TR-TYPE TO D-TYPE
            MOVE RJ-TR-PART TO D-PART
            MOVE RJ-REASON  TO D-REASON

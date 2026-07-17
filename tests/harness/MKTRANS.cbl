@@ -90,7 +90,7 @@
            IF F-QTY(1:1) = '#'
                MOVE SPACES TO WS-RAW-QTY
                MOVE F-QTY(2:19) TO WS-RAW-QTY
-               MOVE WS-RAW-QTY(1:9) TO TR-QUANTITY
+               MOVE WS-RAW-QTY(1:9) TO TR-QUANTITY(1:9)
            ELSE
                COMPUTE TR-QUANTITY = FUNCTION NUMVAL(F-QTY)
            END-IF
