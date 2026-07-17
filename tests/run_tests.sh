@@ -105,7 +105,7 @@ if [ $((size % 200)) -ne 0 ] || [ "$size" -eq 0 ]; then
 else
     echo "PASS     extract_layout (record length 200, $((size / 200)) records)"
 fi
-xxd "$WORK/out/extra.extract" > "$WORK/out/extract.hex"
+od -A x -t x1z -v "$WORK/out/extra.extract" > "$WORK/out/extract.hex"
 check extract_hex "$WORK/out/extract.hex"
 
 echo

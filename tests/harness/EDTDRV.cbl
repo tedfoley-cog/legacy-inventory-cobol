@@ -23,7 +23,7 @@
        FD  RESULT-FILE.
        01  RESULT-RECORD.
            05  RR-RESULT                PIC X.
-           05  FILLER                   PIC X VALUE SPACE.
+           05  FILLER                   PIC X.
            05  RR-TRAN-IMAGE            PIC X(80).
 
        WORKING-STORAGE SECTION.
